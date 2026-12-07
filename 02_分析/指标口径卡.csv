@@ -1,0 +1,13 @@
+﻿指标名称,频率,计算公式,年化方式,口径与约束说明
+复权净值收益率,日度,r_t = nav_t / nav_{t-1} - 1,无,采用分红再投资后复权净值 nav，严禁使用 nav_unadjusted
+累计收益率,区间,R_cum = ∏(1 + r_t) - 1,无,复利连乘，等价于 nav_T / nav_0 - 1
+年化收益率,年化,R_ann = (1 + R_cum)^(252/N) - 1,252交易日,复利几何年化，与模拟工作日频率匹配
+年化波动率,年化,"σ_ann = std(r_t, ddof=1) × √252",252交易日,样本标准差按 √252 年化
+Sharpe 比率,年化,Sharpe = mean(r_t - rf_t) / std(r_t - rf_t) × √252,252交易日,无风险利率 rf 取 factors.csv 日度常数 0.00007858（约年化 2.00%）
+最大回撤,区间,MDD = min((W_t - max_{s<=t} W_s) / max_{s<=t} W_s),无,基于复权累计净值曲线 W_t 计算，记录最低点发生日期
+Calmar 比率,年化,Calmar = R_ann / |MDD|,252交易日,衡量单位最大回撤对应的年化收益
+市场 Beta,区间,"Beta = Cov(r_p, r_m) / Var(r_m)",无,r_m 为沪深300指数日收益率，与 CAPM 市场斜率一致
+CAPM / FF3 Alpha,年化,α_ann = α_daily × 252,252交易日,"采用 HAC(Newey-West, maxlags=5) 稳健标准误检验显著性"
+Brinson 配置效应,季度,Alloc = Σ (w_pi - w_bi) × R_bi,无,主口径采用期初权重（滞后一期），2024Q1 无前值采用当期权重并标注
+Brinson 选择效应,季度,Select = Σ w_bi × (R_pi - R_bi),无,衡量在基准权重下各行业内部超额收益能力
+Brinson 交互效应,季度,Inter = Σ (w_pi - w_bi) × (R_pi - R_bi),无,单独列示不强行合并，保证 Alloc+Select+Inter = R_p - R_b 严格闭合

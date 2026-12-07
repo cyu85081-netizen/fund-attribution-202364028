@@ -1,0 +1,2 @@
+﻿start_date,end_date,expected_weekdays,nav_unique_dates,factors_dates,benchmark_dates,dates_fully_aligned,duplicate_rows,missing_nav_rows,missing_unadj_rows
+2024-01-02,2026-11-30,760,760,760,760,True,0,0,0
